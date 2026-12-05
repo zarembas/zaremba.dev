@@ -4,7 +4,11 @@ A static single-page site showcasing the third-party Mac applications I use dail
 
 ## Hosting
 
-Deployed on [Cloudflare Pages](https://pages.cloudflare.com). Push to `main` and it's live — no framework, no config needed.
+Deployed on [Cloudflare Pages](https://pages.cloudflare.com) as a Direct Upload project, so pushing doesn't deploy. Deploy with wrangler:
+
+```sh
+d=$(mktemp -d) && cp index.html "$d"/ && wrangler pages deploy "$d" --project-name zarembadev --branch main
+```
 
 ## Stack
 
