@@ -9,12 +9,18 @@
 <meta property="og:description" content="The third-party Mac apps I use every day, and what changed since the last update.">
 <meta property="og:url" content="https://zaremba.dev">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://zaremba.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sebastian Zaremba's Mac Toolbox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@zarembastian">
 <meta name="theme-color" content="#0a0a0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-wght.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono-latin-wght.woff2) format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;--border:#2a2a3a;
@@ -48,7 +54,12 @@ body::before{content:'';position:fixed;inset:0;opacity:.03;pointer-events:none;
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .hero h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:24px}
 .hero h1 .gradient{background:linear-gradient(135deg,var(--accent),var(--accent3),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-bio{max-width:720px;font-size:1.1rem;color:var(--text-muted);line-height:1.8;margin-bottom:40px}
+.hero-bio{max-width:720px;font-size:1.1rem;color:var(--text-muted);line-height:1.8;margin-bottom:28px}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.hero-links a{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:100px;padding:7px 16px;font-size:.85rem;color:var(--text-muted);text-decoration:none;transition:border-color .2s,color .2s}
+.hero-links a:hover{border-color:var(--accent2);color:var(--text)}
+.hero-links svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
+.hero-links svg.line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hero-stats{display:flex;gap:48px;flex-wrap:wrap}
 .stat{display:flex;flex-direction:column}
 .stat-num{font-size:2rem;font-weight:800;font-family:var(--mono);background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -83,12 +94,13 @@ a.chip:hover{border-color:var(--accent2);color:#fff}
 
 /* --- Filter bar --- */
 .filter-bar{position:sticky;top:0;z-index:100;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px 0;margin-bottom:48px}
-.filter-bar .container{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filter-bar .container{display:flex;align-items:center;gap:12px}
+.filter-btns{display:flex;flex-wrap:wrap;gap:12px;flex:1;min-width:0}
 .filter-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);padding:8px 18px;border-radius:100px;font-size:.82rem;font-family:inherit;cursor:pointer;transition:all .2s}
 .filter-btn:hover,.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .filter-btn.new-btn{border-color:rgba(0,212,170,.4);color:var(--accent2)}
 .filter-btn.new-btn:hover,.filter-btn.new-btn.active{background:var(--accent2);border-color:var(--accent2);color:#06231d}
-.search-box{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 18px;border-radius:100px;font-size:.82rem;font-family:inherit;outline:none;width:220px;margin-left:auto;transition:border-color .2s}
+.search-box{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 18px;border-radius:100px;font-size:.82rem;font-family:inherit;outline:none;width:220px;flex-shrink:0;transition:border-color .2s}
 .search-box::placeholder{color:var(--text-muted)}
 .search-box:focus{border-color:var(--accent)}
 
@@ -96,12 +108,12 @@ a.chip:hover{border-color:var(--accent2);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
 .empty{display:none;color:var(--text-muted);text-align:center;padding:40px 0}
 .grid-wrap{padding-bottom:120px}
-.card{--c:136,136,160;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden;scroll-margin-top:96px;display:flex;flex-direction:column}
-.card::before{content:'';position:absolute;inset:0;opacity:0;background:linear-gradient(135deg,rgba(108,99,255,.06),rgba(0,212,170,.06));transition:opacity .3s;pointer-events:none}
+.card{--c:136,136,160;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;isolation:isolate;overflow:hidden;scroll-margin-top:96px;display:flex;flex-direction:column}
+.card::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(135deg,rgba(108,99,255,.06),rgba(0,212,170,.06));transition:opacity .3s;pointer-events:none}
 .card:hover{border-color:rgba(108,99,255,.4);transform:translateY(-3px);box-shadow:var(--shadow)}
 .card:hover::before{opacity:1}
 .card:target{border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2),var(--shadow)}
-.card-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;position:relative;z-index:1}
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .card-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;background:rgba(var(--c),.12)}
 .card-icon:has(img){background:none}
 .card-icon img{width:48px;height:48px;display:block}
@@ -109,17 +121,25 @@ a.chip:hover{border-color:var(--accent2);color:#fff}
 .chip img{width:16px;height:16px;margin-left:-4px}
 .card-heading{flex:1;min-width:0}
 .card-title{font-size:1.05rem;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.card-title a{color:inherit;text-decoration:none;outline:none}
+.card-title a::after{content:'';position:absolute;inset:0}
+.card-ext{display:inline-block;margin-left:4px;font-size:.85em;color:var(--accent2);opacity:0;transform:translate(-2px,2px);transition:opacity .2s,transform .2s}
+.card:hover .card-ext,.card:focus-within .card-ext{opacity:1;transform:none}
+.card:has(.card-title a:focus-visible){outline:2px solid var(--accent2);outline-offset:2px}
 .card-tag{display:inline-block;font-size:.68rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:100px;margin-top:4px;border:1px solid;color:rgb(var(--c));border-color:rgba(var(--c),.3);background:rgba(var(--c),.08)}
 .badge{align-self:flex-start;font-size:.66rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:100px;flex-shrink:0}
 .badge-new{color:#06231d;background:var(--accent2)}
 .badge-trying{color:var(--amber);border:1px dashed rgba(255,179,71,.6)}
-.card-desc{font-size:.9rem;color:var(--text-muted);line-height:1.7;position:relative;z-index:1}
-.card-meta{margin-top:auto;padding-top:14px;font-size:.75rem;font-family:var(--mono);color:var(--text-muted);position:relative;z-index:1}
+.card-desc{font-size:.9rem;color:var(--text-muted);line-height:1.7}
+.card-meta{margin-top:auto;padding-top:14px;font-size:.75rem;font-family:var(--mono);color:var(--text-muted)}
 .card-meta span{color:var(--text)}
 .card-meta.trying{color:var(--amber)}
 
 /* --- Footer --- */
 .footer{text-align:center;padding:48px 0;border-top:1px solid var(--border);font-size:.82rem;color:var(--text-muted)}
+.footer-links{margin-top:8px}
+.footer-links a{text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--text)}
 
 /* --- Responsive --- */
 @media(max-width:600px){
@@ -127,8 +147,14 @@ a.chip:hover{border-color:var(--accent2);color:#fff}
   .hero h1{font-size:2.2rem}
   .hero-stats{gap:24px}
   .grid{grid-template-columns:1fr}
-  .filter-bar .container{justify-content:center}
-  .search-box{width:100%;margin-left:0;order:-1}
+  .filter-bar{margin-bottom:32px;padding:12px 0}
+  .filter-bar .container{flex-direction:column;align-items:stretch;gap:10px}
+  .search-box{width:100%;order:-1}
+  .filter-btns{flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+  .filter-btns::-webkit-scrollbar{display:none}
+  .filter-btn{flex-shrink:0}
   .changes-panel{padding:20px}
   .update-row{grid-template-columns:1fr;gap:6px}
   .row-label{padding-top:0}
@@ -159,6 +185,12 @@ a.chip:hover{border-color:var(--accent2);color:#fff}
   <p class="hero-bio">
     I'm a toolsmith. Every app on this machine has earned its spot through daily use — nothing installed "just in case." I like my systems fast, private, and observable, and I automate anything I'd otherwise have to do twice. This is what's currently on my machine.
   </p>
+  <nav class="hero-links" aria-label="Profiles">
+    <a href="https://x.com/zarembastian" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X</a>
+    <a href="https://bsky.app/profile/zaremba.bsky.social" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>Bluesky</a>
+    <a href="https://www.linkedin.com/in/sebastian-zaremba/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+    <a href="https://vervitech.com/" target="_blank" rel="noopener"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>Vervitech</a>
+  </nav>
   <div class="hero-stats">
     <div class="stat"><span class="stat-num" id="stat-apps"></span><span class="stat-label">Applications</span></div>
     <div class="stat"><span class="stat-num" id="stat-cats"></span><span class="stat-label">Categories</span></div>
@@ -177,7 +209,8 @@ a.chip:hover{border-color:var(--accent2);color:#fff}
 
 <!-- ========== FILTER BAR ========== -->
 <div class="filter-bar">
-<div class="container" id="filters">
+<div class="container">
+  <div class="filter-btns" id="filter-btns"></div>
   <input type="search" class="search-box" placeholder="Search apps…" aria-label="Search apps" id="search">
 </div>
 </div>
@@ -193,6 +226,7 @@ a.chip:hover{border-color:var(--accent2);color:#fff}
 <footer class="footer">
   <div class="container">
     <p>Sebastian Zaremba · zaremba.dev · <span id="footer-count"></span> carefully chosen applications · <span id="footer-updated"></span></p>
+    <p class="footer-links"><a href="https://x.com/zarembastian" target="_blank" rel="me noopener">X</a> · <a href="https://bsky.app/profile/zaremba.bsky.social" target="_blank" rel="me noopener">Bluesky</a> · <a href="https://www.linkedin.com/in/sebastian-zaremba/" target="_blank" rel="me noopener">LinkedIn</a> · <a href="https://vervitech.com/" target="_blank" rel="noopener">Vervitech</a></p>
   </div>
 </footer>
 
@@ -225,123 +259,123 @@ const UPDATES = [
   { date: '2026-02-08', note: 'First version, with 44 apps.' },
 ];
 
-// name, cat, icon, desc. Optional: since, replaced (app it took over from),
+// name, url (the app's homepage), cat, icon, desc. Optional: since, replaced (app it took over from),
 // formerly (old name), trying (note shown while the app is on trial).
 // The card shows icons/<slug>.webp (made by scripts/app-icons.swift) and
 // falls back to the `icon` emoji if that file is missing.
 const APPS = [
-  { name: 'Affinity', cat: 'media', icon: '🎨', since: '2026-12-05',
+  { name: 'Affinity', url: 'https://www.affinity.studio/', cat: 'media', icon: '🎨', since: '2026-12-05',
     desc: 'Canva’s free design app, with photo editing, vector illustration and page layout in one place.' },
-  { name: 'AppCleaner', cat: 'utility', icon: '🧹',
+  { name: 'AppCleaner', url: 'https://freemacsoft.net/appcleaner/', cat: 'utility', icon: '🧹',
     desc: 'Uninstalls apps properly. Drop an app on it and it finds the preference files, caches and support folders that dragging to the Trash leaves behind.' },
-  { name: 'Bartender 6', cat: 'utility', icon: '🍸',
+  { name: 'Bartender 6', url: 'https://www.macbartender.com/', cat: 'utility', icon: '🍸',
     desc: 'Tidies the menu bar. Hides the icons you rarely need, lets you rearrange the rest, and shows an icon only when it has something to tell you.' },
-  { name: 'Biscotti', cat: 'productivity', icon: '🍪', since: '2026-12-05',
+  { name: 'Biscotti', url: 'https://biscottiapp.com/', cat: 'productivity', icon: '🍪', since: '2026-12-05',
     desc: 'Private AI meeting notes. Records calls without a bot joining, then writes speaker-labelled transcripts and summaries entirely on the Mac.' },
-  { name: 'Bitwarden', cat: 'security', icon: '🔑', since: '2026-12-05',
+  { name: 'Bitwarden', url: 'https://bitwarden.com/', cat: 'security', icon: '🔑', since: '2026-12-05',
     desc: 'Open-source password manager with end-to-end encryption, synced across every device.' },
-  { name: 'Brave Browser', cat: 'security', icon: '🦁',
+  { name: 'Brave Browser', url: 'https://brave.com/', cat: 'security', icon: '🦁',
     desc: 'Chromium-based browser that blocks ads and trackers by default. Same DevTools and extensions as Chrome, with far less tracking.' },
-  { name: 'Bruno', cat: 'dev', icon: '📡', replaced: 'Postman',
+  { name: 'Bruno', url: 'https://www.usebruno.com/', cat: 'dev', icon: '📡', replaced: 'Postman',
     desc: 'Open-source API client that saves collections as plain files, so requests live in the repo next to the code and go through Git like everything else.' },
-  { name: 'ChatGPT', cat: 'ai', icon: '💬', since: '2026-12-05',
+  { name: 'ChatGPT', url: 'https://chatgpt.com/', cat: 'ai', icon: '💬', since: '2026-12-05',
     desc: 'OpenAI’s assistant as a native Mac app, with a shortcut to open it over whatever you’re working on.' },
-  { name: 'Claude', cat: 'ai', icon: '🤖',
+  { name: 'Claude', url: 'https://claude.com/download', cat: 'ai', icon: '🤖',
     desc: 'Anthropic’s AI assistant as a native Mac app. Good for writing, analysis and thinking problems through, a shortcut away from whatever’s open.' },
-  { name: 'CleanShot X', cat: 'productivity', icon: '📸', replaced: 'Shottr',
+  { name: 'CleanShot X', url: 'https://cleanshot.com/', cat: 'productivity', icon: '📸', replaced: 'Shottr',
     desc: 'Screenshots and screen recordings with a floating preview to annotate, blur or upload before saving. Also does scrolling capture and text recognition.' },
-  { name: 'Cling', cat: 'utility', icon: '🔎', since: '2026-12-05',
+  { name: 'Cling', url: 'https://lowtechguys.com/cling', cat: 'utility', icon: '🔎', since: '2026-12-05',
     desc: 'Instant fuzzy file search. Type a few letters of a name and matching files from anywhere on disk appear as you type.' },
-  { name: 'CotEditor', cat: 'dev', icon: '📝',
+  { name: 'CotEditor', url: 'https://coteditor.com/', cat: 'dev', icon: '📝',
     desc: 'Lightweight native text editor that opens instantly. Syntax highlighting, regex find and replace and split views for quick edits, logs and config files.' },
-  { name: 'Cotypist', cat: 'ai', icon: '⌨️',
+  { name: 'Cotypist', url: 'https://cotypist.app/', cat: 'ai', icon: '⌨️',
     desc: 'AI autocomplete for any text field on the Mac. Suggestions appear inline as you type, in email, chat or documents.' },
-  { name: 'DaisyDisk', cat: 'utility', icon: '🌻',
+  { name: 'DaisyDisk', url: 'https://daisydiskapp.com/', cat: 'utility', icon: '🌻',
     desc: 'Shows disk usage as an interactive sunburst map. Click into folders to see what’s taking up space and clear it out.' },
-  { name: 'Dayflow', cat: 'productivity', icon: '🕰️', since: '2026-12-05',
+  { name: 'Dayflow', url: 'https://www.dayflow.so/', cat: 'productivity', icon: '🕰️', since: '2026-12-05',
     desc: 'Records the screen at a low frame rate and turns it into an AI-written timeline of the day. Recordings stay on the Mac by default.' },
-  { name: 'Debookee', cat: 'network', icon: '🔍',
+  { name: 'Debookee', url: 'https://debookee.com/', cat: 'network', icon: '🔍',
     desc: 'Watches network traffic from any device on the local network, including phones and smart-home gadgets, and decodes HTTP, HTTPS and DNS requests.' },
-  { name: 'DeltaWalker', cat: 'dev', icon: '🔀', since: '2026-12-05',
+  { name: 'DeltaWalker', url: 'https://www.deltawalker.com/', cat: 'dev', icon: '🔀', since: '2026-12-05',
     desc: 'Side-by-side compare and merge for files and folders, including three-way merges.' },
-  { name: 'Devin Desktop', cat: 'dev', icon: '🛠️', formerly: 'Windsurf',
+  { name: 'Devin Desktop', url: 'https://devin.ai/desktop', cat: 'dev', icon: '🛠️', formerly: 'Windsurf',
     desc: 'Cognition’s AI code editor, renamed from Windsurf in June 2026. A full IDE with an agent manager built in.' },
-  { name: 'Doll', cat: 'utility', icon: '🔔',
+  { name: 'Doll', url: 'https://github.com/xiaogdgenuine/Doll', cat: 'utility', icon: '🔔',
     desc: 'Shows app notification badges in the menu bar, so unread counts stay visible even when the Dock is hidden.' },
-  { name: 'Duplicate File Finder', cat: 'utility', icon: '📂',
+  { name: 'Duplicate File Finder', url: 'https://nektony.com/duplicate-finder-free', cat: 'utility', icon: '📂',
     desc: 'Finds identical files across drives by comparing their contents, not just their names, and helps clear out the copies.' },
-  { name: 'Find Any File', cat: 'utility', icon: '🗂️', since: '2026-12-05',
+  { name: 'Find Any File', url: 'https://findanyfile.app/', cat: 'utility', icon: '🗂️', since: '2026-12-05',
     desc: 'Searches the disk directly by name, date or size, including hidden and system folders that Spotlight skips.' },
-  { name: 'Finicky', cat: 'utility', icon: '🌐',
+  { name: 'Finicky', url: 'https://github.com/johnste/finicky', cat: 'utility', icon: '🌐',
     desc: 'Decides which browser opens each link, using rules in a JavaScript config file. Meeting links, work links and everything else can each go somewhere different.' },
-  { name: 'Floodtide', cat: 'utility', icon: '🌊', since: '2026-12-05',
+  { name: 'Floodtide', url: 'https://bhopstudio.com/floodtide', cat: 'utility', icon: '🌊', since: '2026-12-05',
     desc: 'App updater that checks each app’s own update source, its Sparkle feed or Homebrew cask, instead of keeping a separate version database.' },
-  { name: 'FluidVoice', cat: 'ai', icon: '🎙️', since: '2026-12-05',
+  { name: 'FluidVoice', url: 'https://fluidvoice.com/', cat: 'ai', icon: '🎙️', since: '2026-12-05',
     desc: 'Open-source dictation. Hold a hotkey and speak, and it transcribes on the Mac and types the text into whichever app is in focus.' },
-  { name: 'Google Chrome', cat: 'dev', icon: '🌍', since: '2026-12-05',
+  { name: 'Google Chrome', url: 'https://www.google.com/chrome/', cat: 'dev', icon: '🌍', since: '2026-12-05',
     desc: 'Google’s browser and the one most sites are built and tested against, with full DevTools and the Chrome Web Store.' },
-  { name: 'IINA', cat: 'media', icon: '▶️',
+  { name: 'IINA', url: 'https://iina.io/', cat: 'media', icon: '▶️',
     desc: 'Open-source media player built on mpv. Plays almost any format, with a proper native Mac interface and picture-in-picture.' },
-  { name: 'iStat Menus', cat: 'utility', icon: '📊',
+  { name: 'iStat Menus', url: 'https://bjango.com/mac/istatmenus/', cat: 'utility', icon: '📊',
     desc: 'CPU, memory, disk, network, temperatures and battery in the menu bar, with detailed graphs a click away.' },
-  { name: 'iTerm', cat: 'dev', icon: '💻',
+  { name: 'iTerm', url: 'https://iterm2.com/', cat: 'dev', icon: '💻',
     desc: 'Terminal with split panes, profiles, search, a drop-down hotkey window and tmux integration.' },
-  { name: 'Joplin', cat: 'productivity', icon: '📒',
+  { name: 'Joplin', url: 'https://joplinapp.org/', cat: 'productivity', icon: '📒',
     desc: 'Open-source Markdown notes with end-to-end encryption, synced through the storage you choose, such as Dropbox, OneDrive or WebDAV.' },
-  { name: 'Kando', cat: 'productivity', icon: '🎯', since: '2026-12-05',
+  { name: 'Kando', url: 'https://kando.menu/', cat: 'productivity', icon: '🎯', since: '2026-12-05',
     trying: 'Logi Options+ already has an actions ring',
     desc: 'Open-source pie menu. A shortcut opens a ring of actions around the cursor for launching apps, running commands or sending keystrokes.' },
-  { name: 'Latest', cat: 'utility', icon: '🔄',
+  { name: 'Latest', url: 'https://max.codes/latest/', cat: 'utility', icon: '🔄',
     desc: 'Lists every installed app that has an update waiting, covering App Store apps and apps that update through Sparkle.' },
-  { name: 'License Store', cat: 'utility', icon: '🎟️', since: '2026-12-05',
+  { name: 'License Store', url: 'https://www.apptorium.com/license-store', cat: 'utility', icon: '🎟️', since: '2026-12-05',
     desc: 'Keeps app license keys, license files, receipts and download links in one place, synced over iCloud.' },
-  { name: 'LuLu', cat: 'security', icon: '🛡️',
+  { name: 'LuLu', url: 'https://objective-see.org/products/lulu.html', cat: 'security', icon: '🛡️',
     desc: 'Free, open-source firewall from Objective-See that asks before any app makes an outgoing connection.' },
-  { name: 'MacUpdater', cat: 'utility', icon: '⬆️',
+  { name: 'MacUpdater', url: 'https://www.corecode.io/macupdater/', cat: 'utility', icon: '⬆️',
     desc: 'Tracks updates for nearly every installed app, including ones without a built-in updater, and can install many of them for you.' },
-  { name: 'MeetingBar', cat: 'productivity', icon: '📅',
+  { name: 'MeetingBar', url: 'https://github.com/leits/MeetingBar', cat: 'productivity', icon: '📅',
     desc: 'Shows the next calendar event in the menu bar with a one-click button to join its Zoom, Meet or Teams call.' },
-  { name: 'Microsoft OneNote', cat: 'productivity', icon: '📓',
+  { name: 'Microsoft OneNote', url: 'https://www.microsoft.com/microsoft-365/onenote/digital-note-taking-app', cat: 'productivity', icon: '📓',
     desc: 'Free-form notebook for typed notes, clippings, drawings and files, organised into sections and pages.' },
-  { name: 'Microsoft Outlook', cat: 'communication', icon: '📧',
+  { name: 'Microsoft Outlook', url: 'https://www.microsoft.com/microsoft-365/outlook/outlook-for-business', cat: 'communication', icon: '📧',
     desc: 'Email and calendar for Microsoft 365 and Exchange accounts.' },
-  { name: 'NordVPN', cat: 'security', icon: '🔒',
+  { name: 'NordVPN', url: 'https://nordvpn.com/', cat: 'security', icon: '🔒',
     desc: 'VPN with servers worldwide, plus Threat Protection to block malicious sites and Meshnet for reaching your own devices remotely.' },
-  { name: 'OpenMTP', cat: 'utility', icon: '📱',
+  { name: 'OpenMTP', url: 'https://openmtp.ganeshrvel.com/', cat: 'utility', icon: '📱',
     desc: 'Open-source Android file transfer with a two-pane layout and drag and drop. Replaces Google’s old Android File Transfer.' },
-  { name: 'Plexamp', cat: 'media', icon: '🎵',
+  { name: 'Plexamp', url: 'https://plexamp.com/', cat: 'media', icon: '🎵',
     desc: 'Music player for a personal library on a Plex server, with gapless playback, loudness levelling and radio built from sonic analysis.' },
-  { name: 'PopClip', cat: 'productivity', icon: '✂️',
+  { name: 'PopClip', url: 'https://www.popclip.app/', cat: 'productivity', icon: '✂️',
     desc: 'Shows a small action bar whenever text is selected: copy, search, translate, format and hundreds of extensions.' },
-  { name: 'QSpace Pro', cat: 'productivity', icon: '📁',
+  { name: 'QSpace Pro', url: 'https://qspace.awehunt.com/', cat: 'productivity', icon: '📁',
     desc: 'Multi-pane file manager with tabs, batch rename and archive support. Finder, built for moving lots of files around.' },
-  { name: 'Raycast', cat: 'productivity', icon: '⚡', replaced: 'Maccy',
+  { name: 'Raycast', url: 'https://www.raycast.com/', cat: 'productivity', icon: '⚡', replaced: 'Maccy',
     desc: 'Launcher that replaces Spotlight: apps, scripts, window management, snippets and clipboard history, all from the keyboard.' },
-  { name: 'ScreenMemory', cat: 'productivity', icon: '🧠',
+  { name: 'ScreenMemory', url: 'https://screenmemory.app/', cat: 'productivity', icon: '🧠',
     desc: 'Keeps a searchable history of what was on screen, so you can scroll back to the message, tab or error you closed.' },
-  { name: 'Slack', cat: 'communication', icon: '#️⃣', since: '2026-12-05',
+  { name: 'Slack', url: 'https://slack.com/', cat: 'communication', icon: '#️⃣', since: '2026-12-05',
     desc: 'Team chat with channels, threads, huddles and integrations for most work tools.' },
-  { name: 'Spark', cat: 'communication', icon: '💌',
+  { name: 'Spark', url: 'https://sparkmailapp.com/', cat: 'communication', icon: '💌',
     desc: 'Email client that sorts mail into people, notifications and newsletters, with send later, reminders and snooze.' },
-  { name: 'Spotify', cat: 'media', icon: '🎧',
+  { name: 'Spotify', url: 'https://www.spotify.com/', cat: 'media', icon: '🎧',
     desc: 'Music and podcast streaming, controlled from the keyboard through Raycast.' },
-  { name: 'SubManager', cat: 'productivity', icon: '💳',
+  { name: 'SubManager', url: 'https://submanager.app/', cat: 'productivity', icon: '💳',
     desc: 'Tracks subscriptions and what they cost each month and year, with reminders before each renewal.' },
-  { name: 'Super Productivity', cat: 'productivity', icon: '✅',
+  { name: 'Super Productivity', url: 'https://super-productivity.com/', cat: 'productivity', icon: '✅',
     desc: 'Open-source to-do list and time tracker with Pomodoro, timeboxing and issue import from Jira, GitHub and GitLab.' },
-  { name: 'T3 Code', cat: 'dev', icon: '🧵', since: '2026-12-05', replaced: 'Conductor and Claude Usage',
+  { name: 'T3 Code', url: 'https://t3.codes/', cat: 'dev', icon: '🧵', since: '2026-12-05', replaced: 'Conductor and Claude Usage',
     desc: 'Desktop app for running coding agents like Claude Code and Codex. Each task gets its own thread and git worktree, so several can run side by side, and usage limits are shown in the app.' },
-  { name: 'TablePro', cat: 'dev', icon: '🗄️', since: '2026-12-05', replaced: 'TablePlus',
+  { name: 'TablePro', url: 'https://tablepro.app/', cat: 'dev', icon: '🗄️', since: '2026-12-05', replaced: 'TablePlus',
     desc: 'Open-source native database client for PostgreSQL, MySQL, SQLite, Redis and ClickHouse, with plugins for MongoDB, SQL Server and more.' },
-  { name: 'The Unarchiver', cat: 'utility', icon: '📦',
+  { name: 'The Unarchiver', url: 'https://theunarchiver.com/', cat: 'utility', icon: '📦',
     desc: 'Opens RAR, 7z, tar and dozens of other archive formats that macOS can’t, and gets foreign-language filenames right.' },
-  { name: 'Theine', cat: 'utility', icon: '☕',
+  { name: 'Theine', url: 'https://appahead.studio/apps/theine/', cat: 'utility', icon: '☕',
     desc: 'Keeps the Mac awake from the menu bar, for long downloads, deploys and presentations.' },
-  { name: 'Traycer', cat: 'dev', icon: '🗺️', since: '2026-12-05',
+  { name: 'Traycer', url: 'https://traycer.ai/', cat: 'dev', icon: '🗺️', since: '2026-12-05',
     desc: 'Turns a coding task into a detailed plan, hands it to an agent like Claude Code, then checks the result against the plan.' },
-  { name: 'Visual Studio Code', cat: 'dev', icon: '🔧',
+  { name: 'Visual Studio Code', url: 'https://code.visualstudio.com/', cat: 'dev', icon: '🔧',
     desc: 'The default code editor for most languages, with a huge extension library, built-in Git and remote development over SSH.' },
-  { name: 'WiFi Explorer', cat: 'network', icon: '📶',
+  { name: 'WiFi Explorer', url: 'https://www.intuitibits.com/products/wifiexplorer/', cat: 'network', icon: '📶',
     desc: 'Scans nearby Wi-Fi networks and shows signal, channels, noise and security, which makes a congested channel easy to spot.' },
 ];
 
@@ -415,7 +449,7 @@ $('changelog').innerHTML = `
 
 // Filter buttons
 const filters = [['all', 'All'], ['new', 'New'], ...Object.entries(CATS).map(([k, c]) => [k, c.label])];
-$('search').insertAdjacentHTML('beforebegin', filters.map(([k, label], i) =>
+$('filter-btns').innerHTML = (filters.map(([k, label], i) =>
   `<button class="filter-btn${k === 'new' ? ' new-btn' : ''}${i === 0 ? ' active' : ''}" data-filter="${k}">${label}</button>`).join(''));
 
 // Cards
@@ -429,7 +463,7 @@ $('grid').innerHTML = apps.map((a, i) => {
       style="--c:${CATS[a.cat]?.rgb};--d:${Math.min(i, 24) * 20}ms">
     <div class="card-head">
       <div class="card-icon" aria-hidden="true">${iconImg(a.name, 48)}<span>${a.icon}</span></div>
-      <div class="card-heading"><h3 class="card-title">${esc(a.name)}</h3><span class="card-tag">${CATS[a.cat]?.label}</span></div>
+      <div class="card-heading"><h3 class="card-title"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}<span class="card-ext" aria-hidden="true">↗</span></a></h3><span class="card-tag">${CATS[a.cat]?.label}</span></div>
       ${badge}
     </div>
     <p class="card-desc">${esc(a.desc)}</p>

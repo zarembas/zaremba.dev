@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+  Source for public/og.png, the link-preview image (1200×630).
+  Regenerate from the repo root with:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+    --user-data-dir="$(mktemp -d)" --force-device-scale-factor=1 --window-size=1200,630 \
+    --screenshot="$PWD/public/og.png" "file://$PWD/scripts/og.html"
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@font-face{font-family:'Inter';src:url(../public/fonts/inter-latin-wght.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'JetBrains Mono';src:url(../public/fonts/jetbrains-mono-latin-wght.woff2) format('woff2');font-weight:100 800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#0a0a0f;color:#e4e4ef;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+.glow{position:absolute;border-radius:50%;filter:blur(110px);opacity:.22}
+.g1{width:520px;height:520px;background:#6c63ff;top:-220px;left:-140px}
+.g2{width:460px;height:460px;background:#00d4aa;bottom:-220px;right:-80px}
+.g3{width:360px;height:360px;background:#ff6b9d;top:180px;left:420px;opacity:.12}
+.wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 80px}
+.text{width:560px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:#1a1a26;border:1px solid #2a2a3a;border-radius:100px;padding:8px 20px 8px 12px;font-size:20px;color:#8888a0;margin-bottom:36px}
+.dot{width:10px;height:10px;border-radius:50%;background:#00d4aa}
+h1{font-size:76px;font-weight:800;line-height:1.02;letter-spacing:-.035em}
+.grad{background:linear-gradient(135deg,#6c63ff,#ff6b9d,#00d4aa);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin-top:28px;font-size:26px;line-height:1.5;color:#8888a0}
+.icons{display:grid;grid-template-columns:repeat(4,104px);gap:18px}
+.icons img{width:104px;height:104px;display:block}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<div class="wrap">
+  <div class="text">
+    <div class="badge"><span class="dot"></span>zaremba.dev</div>
+    <h1>Sebastian Zaremba's<br><span class="grad">Mac Toolbox</span></h1>
+    <p>The apps I use every day, and what changed since the last update.</p>
+  </div>
+  <div class="icons">
+    <img src="../public/icons/t3-code.webp" alt="">
+    <img src="../public/icons/raycast.webp" alt="">
+    <img src="../public/icons/cleanshot-x.webp" alt="">
+    <img src="../public/icons/iterm.webp" alt="">
+    <img src="../public/icons/claude.webp" alt="">
+    <img src="../public/icons/brave-browser.webp" alt="">
+    <img src="../public/icons/visual-studio-code.webp" alt="">
+    <img src="../public/icons/bartender-6.webp" alt="">
+    <img src="../public/icons/istat-menus.webp" alt="">
+    <img src="../public/icons/spotify.webp" alt="">
+    <img src="../public/icons/tablepro.webp" alt="">
+    <img src="../public/icons/bruno.webp" alt="">
+    <img src="../public/icons/popclip.webp" alt="">
+    <img src="../public/icons/daisydisk.webp" alt="">
+    <img src="../public/icons/iina.webp" alt="">
+    <img src="../public/icons/plexamp.webp" alt="">
+  </div>
+</div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Extracts the icon of every app listed in index.html into icons/<slug>.webp.
+// Extracts the icon of every app listed in public/index.html into public/icons/<slug>.webp.
 //
 //   swift scripts/app-icons.swift           # only apps without an icon yet
 //   swift scripts/app-icons.swift --force   # redo all of them
@@ -59,8 +59,8 @@ func run(_ args: [String]) -> Bool {
 }
 
 // App names come from the `name: '...'` fields, which only the APPS list uses.
-guard let html = try? String(contentsOfFile: "index.html", encoding: .utf8) else {
-  print("Run this from the repo root (index.html not found).")
+guard let html = try? String(contentsOfFile: "public/index.html", encoding: .utf8) else {
+  print("Run this from the repo root (public/index.html not found).")
   exit(1)
 }
 let regex = try! NSRegularExpression(pattern: "name: '([^']+)'")
@@ -68,12 +68,12 @@ let names = regex.matches(in: html, range: NSRange(html.startIndex..., in: html)
   String(html[Range($0.range(at: 1), in: html)!])
 }
 
-try? FileManager.default.createDirectory(atPath: "icons", withIntermediateDirectories: true)
+try? FileManager.default.createDirectory(atPath: "public/icons", withIntermediateDirectories: true)
 let tmp = NSTemporaryDirectory() + "app-icon.png"
 var made = 0, skipped = 0, missing: [String] = []
 
 for name in names {
-  let out = "icons/\(slug(name)).webp"
+  let out = "public/icons/\(slug(name)).webp"
   if !force && FileManager.default.fileExists(atPath: out) { skipped += 1; continue }
   guard let app = findApp(appNames[name] ?? name), let data = png(for: app) else {
     missing.append(name); continue
@@ -86,5 +86,5 @@ for name in names {
   }
 }
 
-print("Made \(made), kept \(skipped) existing, \(names.count) apps in index.html.")
+print("Made \(made), kept \(skipped) existing, \(names.count) apps in public/index.html.")
 if !missing.isEmpty { print("No icon for: " + missing.joined(separator: ", ")) }
