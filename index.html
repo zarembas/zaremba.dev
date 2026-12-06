@@ -102,7 +102,11 @@ a.chip:hover{border-color:var(--accent2);color:#fff}
 .card:hover::before{opacity:1}
 .card:target{border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2),var(--shadow)}
 .card-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;position:relative;z-index:1}
-.card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;background:rgba(var(--c),.12)}
+.card-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;background:rgba(var(--c),.12)}
+.card-icon:has(img){background:none}
+.card-icon img{width:48px;height:48px;display:block}
+.card-icon img + span{display:none}
+.chip img{width:16px;height:16px;margin-left:-4px}
 .card-heading{flex:1;min-width:0}
 .card-title{font-size:1.05rem;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .card-tag{display:inline-block;font-size:.68rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:100px;margin-top:4px;border:1px solid;color:rgb(var(--c));border-color:rgba(var(--c),.3);background:rgba(var(--c),.08)}
@@ -214,22 +218,26 @@ const CATS = {
 const UPDATES = [
   {
     date: '2026-12-05',
-    switched: [['Conductor', 'T3 Code'], ['Postman', 'Bruno'], ['Maccy', 'Raycast'], ['Shottr', 'CleanShot X']],
+    switched: [['Conductor', 'T3 Code'], ['Claude Usage', 'T3 Code'], ['TablePlus', 'TablePro'], ['Postman', 'Bruno'], ['Maccy', 'Raycast'], ['Shottr', 'CleanShot X']],
     renamed: [['Windsurf', 'Devin Desktop']],
-    removed: ['MacBot', 'Perplexity', 'VNC Viewer'],
+    removed: ['NearDrop', 'Perplexity', 'VNC Viewer'],
   },
   { date: '2026-02-08', note: 'First version, with 44 apps.' },
 ];
 
 // name, cat, icon, desc. Optional: since, replaced (app it took over from),
 // formerly (old name), trying (note shown while the app is on trial).
+// The card shows icons/<slug>.webp (made by scripts/app-icons.swift) and
+// falls back to the `icon` emoji if that file is missing.
 const APPS = [
+  { name: 'Affinity', cat: 'media', icon: '🎨', since: '2026-12-05',
+    desc: 'Canva’s free design app, with photo editing, vector illustration and page layout in one place.' },
   { name: 'AppCleaner', cat: 'utility', icon: '🧹',
     desc: 'Uninstalls apps properly. Drop an app on it and it finds the preference files, caches and support folders that dragging to the Trash leaves behind.' },
   { name: 'Bartender 6', cat: 'utility', icon: '🍸',
     desc: 'Tidies the menu bar. Hides the icons you rarely need, lets you rearrange the rest, and shows an icon only when it has something to tell you.' },
   { name: 'Biscotti', cat: 'productivity', icon: '🍪', since: '2026-12-05',
-    desc: 'Meeting recorder that captures both sides of a call, your mic and the system audio, and links each recording to its calendar event.' },
+    desc: 'Private AI meeting notes. Records calls without a bot joining, then writes speaker-labelled transcripts and summaries entirely on the Mac.' },
   { name: 'Bitwarden', cat: 'security', icon: '🔑', since: '2026-12-05',
     desc: 'Open-source password manager with end-to-end encryption, synced across every device.' },
   { name: 'Brave Browser', cat: 'security', icon: '🦁',
@@ -240,8 +248,6 @@ const APPS = [
     desc: 'OpenAI’s assistant as a native Mac app, with a shortcut to open it over whatever you’re working on.' },
   { name: 'Claude', cat: 'ai', icon: '🤖',
     desc: 'Anthropic’s AI assistant as a native Mac app. Good for writing, analysis and thinking problems through, a shortcut away from whatever’s open.' },
-  { name: 'Claude Usage', cat: 'ai', icon: '📈', since: '2026-12-05',
-    desc: 'Menu bar meter for Claude usage limits, showing how much of the current session and weekly allowance is left.' },
   { name: 'CleanShot X', cat: 'productivity', icon: '📸', replaced: 'Shottr',
     desc: 'Screenshots and screen recordings with a floating preview to annotate, blur or upload before saving. Also does scrolling capture and text recognition.' },
   { name: 'Cling', cat: 'utility', icon: '🔎', since: '2026-12-05',
@@ -272,6 +278,8 @@ const APPS = [
     desc: 'App updater that checks each app’s own update source, its Sparkle feed or Homebrew cask, instead of keeping a separate version database.' },
   { name: 'FluidVoice', cat: 'ai', icon: '🎙️', since: '2026-12-05',
     desc: 'Open-source dictation. Hold a hotkey and speak, and it transcribes on the Mac and types the text into whichever app is in focus.' },
+  { name: 'Google Chrome', cat: 'dev', icon: '🌍', since: '2026-12-05',
+    desc: 'Google’s browser and the one most sites are built and tested against, with full DevTools and the Chrome Web Store.' },
   { name: 'IINA', cat: 'media', icon: '▶️',
     desc: 'Open-source media player built on mpv. Plays almost any format, with a proper native Mac interface and picture-in-picture.' },
   { name: 'iStat Menus', cat: 'utility', icon: '📊',
@@ -297,8 +305,6 @@ const APPS = [
     desc: 'Free-form notebook for typed notes, clippings, drawings and files, organised into sections and pages.' },
   { name: 'Microsoft Outlook', cat: 'communication', icon: '📧',
     desc: 'Email and calendar for Microsoft 365 and Exchange accounts.' },
-  { name: 'NearDrop', cat: 'utility', icon: '📲',
-    desc: 'Receives files from Android phones over Quick Share (formerly Nearby Share), AirDrop-style, with no cables or emailing yourself.' },
   { name: 'NordVPN', cat: 'security', icon: '🔒',
     desc: 'VPN with servers worldwide, plus Threat Protection to block malicious sites and Meshnet for reaching your own devices remotely.' },
   { name: 'OpenMTP', cat: 'utility', icon: '📱',
@@ -313,6 +319,8 @@ const APPS = [
     desc: 'Launcher that replaces Spotlight: apps, scripts, window management, snippets and clipboard history, all from the keyboard.' },
   { name: 'ScreenMemory', cat: 'productivity', icon: '🧠',
     desc: 'Keeps a searchable history of what was on screen, so you can scroll back to the message, tab or error you closed.' },
+  { name: 'Slack', cat: 'communication', icon: '#️⃣', since: '2026-12-05',
+    desc: 'Team chat with channels, threads, huddles and integrations for most work tools.' },
   { name: 'Spark', cat: 'communication', icon: '💌',
     desc: 'Email client that sorts mail into people, notifications and newsletters, with send later, reminders and snooze.' },
   { name: 'Spotify', cat: 'media', icon: '🎧',
@@ -321,10 +329,10 @@ const APPS = [
     desc: 'Tracks subscriptions and what they cost each month and year, with reminders before each renewal.' },
   { name: 'Super Productivity', cat: 'productivity', icon: '✅',
     desc: 'Open-source to-do list and time tracker with Pomodoro, timeboxing and issue import from Jira, GitHub and GitLab.' },
-  { name: 'T3 Code', cat: 'dev', icon: '🧵', since: '2026-12-05', replaced: 'Conductor',
-    desc: 'Desktop app for running coding agents like Claude Code and Codex. Each task gets its own thread and git worktree, so several can run side by side.' },
-  { name: 'TablePlus', cat: 'dev', icon: '🗄️',
-    desc: 'Native database client for PostgreSQL, MySQL, SQLite, Redis and more. Changes are staged so you can review them before they’re committed.' },
+  { name: 'T3 Code', cat: 'dev', icon: '🧵', since: '2026-12-05', replaced: 'Conductor and Claude Usage',
+    desc: 'Desktop app for running coding agents like Claude Code and Codex. Each task gets its own thread and git worktree, so several can run side by side, and usage limits are shown in the app.' },
+  { name: 'TablePro', cat: 'dev', icon: '🗄️', since: '2026-12-05', replaced: 'TablePlus',
+    desc: 'Open-source native database client for PostgreSQL, MySQL, SQLite, Redis and ClickHouse, with plugins for MongoDB, SQL Server and more.' },
   { name: 'The Unarchiver', cat: 'utility', icon: '📦',
     desc: 'Opens RAR, 7z, tar and dozens of other archive formats that macOS can’t, and gets foreign-language filenames right.' },
   { name: 'Theine', cat: 'utility', icon: '☕',
@@ -341,7 +349,10 @@ const APPS = [
 // Rendering
 // ---------------------------------------------------------------------------
 const $ = id => document.getElementById(id);
-const slug = s => 'app-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const iconKey = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = s => 'app-' + iconKey(s);
+const iconImg = (name, size) =>
+  `<img src="icons/${iconKey(name)}.webp" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" onerror="this.remove()">`;
 const fmt = d => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -372,9 +383,9 @@ $('footer-updated').textContent = 'Last updated ' + fmt(latest.date);
 
 // What's changed
 const appChip = (name, cls = '', extra = '') =>
-  `<a class="chip ${cls}" href="#${slug(name)}" data-jump>${esc(name)}${extra}</a>`;
+  `<a class="chip ${cls}" href="#${slug(name)}" data-jump>${iconImg(name, 16)}${esc(name)}${extra}</a>`;
 const pairChip = ([from, to]) =>
-  `<a class="chip" href="#${slug(to)}" data-jump><span class="from">${esc(from)}</span><span class="arrow">→</span>${esc(to)}</a>`;
+  `<a class="chip" href="#${slug(to)}" data-jump><span class="from">${esc(from)}</span><span class="arrow">→</span>${iconImg(to, 16)}${esc(to)}</a>`;
 const row = (label, chips) => chips.length
   ? `<div class="update-row"><span class="row-label">${label}</span><div class="chips">${chips.join('')}</div></div>` : '';
 
@@ -417,7 +428,7 @@ $('grid').innerHTML = apps.map((a, i) => {
   return `<article class="card" id="${slug(a.name)}" data-category="${a.cat}" data-new="${isNew(a)}"
       style="--c:${CATS[a.cat]?.rgb};--d:${Math.min(i, 24) * 20}ms">
     <div class="card-head">
-      <div class="card-icon" aria-hidden="true">${a.icon}</div>
+      <div class="card-icon" aria-hidden="true">${iconImg(a.name, 48)}<span>${a.icon}</span></div>
       <div class="card-heading"><h3 class="card-title">${esc(a.name)}</h3><span class="card-tag">${CATS[a.cat]?.label}</span></div>
       ${badge}
     </div>
